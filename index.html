@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>PROJECT HAIL MARY</title>
+
+
+    <!-- 도트 느낌 폰트 -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/neodgm/neodgm-pro-webfont@latest/neodgm_pro/style.css"
+    >
+
+
+    <style>
+
+        /* ==================================================
+           기본 설정
+        ================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+
+        body {
+
+            background: #05091f;
+
+            color: #ffffff;
+
+            font-family:
+                'NeoDunggeunmo Pro',
+                monospace;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* ==================================================
+           전체 화면
+        ================================================== */
+
+        .screen {
+
+            width: 100vw;
+            height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            background: #05091f;
+
+        }
+
+
+
+        /* ==================================================
+           바깥 프레임
+        ================================================== */
+
+        .frame {
+
+            width: min(780px, 86vw);
+
+            height: min(470px, 72vh);
+
+            border: 2px solid #ffffff;
+
+            display: flex;
+
+            flex-direction: column;
+
+            padding: 25px 32px;
+
+        }
+
+
+
+        /* ==================================================
+           상단
+        ================================================== */
+
+        .header {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            font-size: 18px;
+
+            letter-spacing: 2px;
+
+        }
+
+
+
+        /* ==================================================
+           중앙 영역
+        ================================================== */
+
+        .content {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+
+        /* ==================================================
+           입력 영역
+        ================================================== */
+
+        .input-area {
+
+            width: 367px;
+
+            max-width: 100%;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 26px;
+
+        }
+
+
+
+        /* ==================================================
+           입력 한 줄
+        ================================================== */
+
+        .input-row {
+
+            width: 367px;
+
+            display: grid;
+
+            grid-template-columns:
+                95px
+                12px
+                170px
+                90px;
+
+            align-items: center;
+
+            font-size: 24px;
+
+        }
+
+
+
+        /* ==================================================
+           라벨
+        ================================================== */
+
+        .label-text {
+
+            width: 95px;
+
+            text-align: right;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        /* ==================================================
+           콜론
+        ================================================== */
+
+        .colon {
+
+            width: 12px;
+
+            text-align: center;
+
+        }
+
+
+
+        /* ==================================================
+           입력칸 영역
+        ================================================== */
+
+        .input-wrap {
+
+            width: 170px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+
+
+        /* ==================================================
+           입력칸
+        ================================================== */
+
+        input {
+
+            width: 170px;
+
+            height: 35px;
+
+            background: transparent;
+
+            border: none;
+
+            border-bottom:
+                2px solid #ffffff;
+
+            outline: none;
+
+            color: #ffffff;
+
+            font-family:
+                'NeoDunggeunmo Pro',
+                monospace;
+
+            font-size: 24px;
+
+            text-align: center;
+
+            padding: 4px 5px;
+
+            border-radius: 0;
+
+        }
+
+
+
+        input:focus {
+
+            border-bottom:
+                2px solid #ffffff;
+
+        }
+
+
+
+        /* ==================================================
+           단위
+        ================================================== */
+
+        .unit {
+
+            width: 90px;
+
+            white-space: nowrap;
+
+            margin-left: 8px;
+
+            font-size: 24px;
+
+        }
+
+
+
+        /* ==================================================
+           ERROR
+        ================================================== */
+
+        .error {
+
+            width: 367px;
+
+            min-height: 18px;
+
+            color: #ff3030;
+
+            font-size: 16px;
+
+            line-height: 1.4;
+
+            padding-left: 107px;
+
+        }
+
+
+
+        /* ==================================================
+           ENTER 버튼
+        ================================================== */
+
+        .start-button {
+
+            align-self: center;
+
+            margin-top: 2px;
+
+            background: transparent;
+
+            color: #ffffff;
+
+            border:
+                1px solid #ffffff;
+
+            font-family:
+                'NeoDunggeunmo Pro',
+                monospace;
+
+            font-size: 18px;
+
+            padding:
+                9px 25px;
+
+            cursor: pointer;
+
+        }
+
+
+
+        .start-button:hover {
+
+            background: #ffffff;
+
+            color: #05091f;
+
+        }
+
+
+
+        /* ==================================================
+           로딩 화면
+        ================================================== */
+
+        .loading {
+
+            width: 367px;
+
+            height: 165px;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* ==================================================
+           우주선
+           
+           기존 크기와 속도 그대로
+           디자인도 기존 완성본 유지
+        ================================================== */
+
+        .spaceship {
+
+            position: absolute;
+
+            left: -80px;
+
+            width: 64px;
+
+            height: 34px;
+
+            animation:
+                fly 5s linear forwards;
+
+        }
+
+
+
+        /* ==================================================
+           우주선 본체
+        ================================================== */
+
+        .ship-body {
+
+            position: absolute;
+
+            left: 10px;
+
+            top: 8px;
+
+            width: 42px;
+
+            height: 15px;
+
+            background: #ffffff;
+
+        }
+
+
+
+        /* ==================================================
+           우주선 앞쪽
+        ================================================== */
+
+        .ship-nose {
+
+            position: absolute;
+
+            left: 46px;
+
+            top: 8px;
+
+            width: 0;
+
+            height: 0;
+
+            border-top:
+                7.5px solid transparent;
+
+            border-bottom:
+                7.5px solid transparent;
+
+            border-left:
+                15px solid #ffffff;
+
+        }
+
+
+
+        /* ==================================================
+           위쪽 날개
+        ================================================== */
+
+        .ship-top-wing {
+
+            position: absolute;
+
+            left: 24px;
+
+            top: 3px;
+
+            width: 15px;
+
+            height: 6px;
+
+            background: #ffffff;
+
+            transform:
+                skewX(-25deg);
+
+        }
+
+
+
+        /* ==================================================
+           아래쪽 날개
+        ================================================== */
+
+        .ship-bottom-wing {
+
+            position: absolute;
+
+            left: 24px;
+
+            top: 21px;
+
+            width: 15px;
+
+            height: 6px;
+
+            background: #ffffff;
+
+            transform:
+                skewX(25deg);
+
+        }
+
+
+
+        /* ==================================================
+           조종석
+        ================================================== */
+
+        .ship-cockpit {
+
+            position: absolute;
+
+            left: 31px;
+
+            top: 9px;
+
+            width: 10px;
+
+            height: 7px;
+
+            background: #05091f;
+
+        }
+
+
+
+        /* ==================================================
+           엔진 불꽃
+        ================================================== */
+
+        .ship-fire {
+
+            position: absolute;
+
+            left: 0;
+
+            top: 11px;
+
+            width: 12px;
+
+            height: 9px;
+
+            background: #ff3030;
+
+            animation:
+                fire 0.25s infinite alternate;
+
+        }
+
+
+
+        @keyframes fire {
+
+            from {
+
+                width: 7px;
+
+            }
+
+            to {
+
+                width: 13px;
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           우주선 이동
+
+           왼쪽 → 오른쪽
+           5초
+           한 번만
+        ================================================== */
+
+        @keyframes fly {
+
+            0% {
+
+                left: -80px;
+
+            }
+
+            100% {
+
+                left:
+                    calc(100% + 80px);
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           결과 화면
+        ================================================== */
+
+        .result-box {
+
+            width: 600px;
+
+            max-width: 100%;
+
+            min-height: 165px;
+
+            border:
+                2px solid #ffffff;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 25px;
+
+            overflow: hidden;
+
+        }
+
+
+
+        /* ==================================================
+           결과 문구
+
+           ★ 한 줄 유지
+        ================================================== */
+
+        .result-text {
+
+            font-size: 22px;
+
+            text-align: center;
+
+            line-height: 1.4;
+
+            white-space: nowrap;
+
+        }
+
+
+
+        /* ==================================================
+           타이핑 커서
+        ================================================== */
+
+        .cursor {
+
+            display: inline-block;
+
+            width: 10px;
+
+            height: 22px;
+
+            background: #ffffff;
+
+            margin-left: 5px;
+
+            vertical-align: middle;
+
+            animation:
+                blink 0.7s infinite;
+
+        }
+
+
+
+        @keyframes blink {
+
+            0%,
+            50% {
+
+                opacity: 1;
+
+            }
+
+            51%,
+            100% {
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           모바일
+        ================================================== */
+
+        @media (max-width: 600px) {
+
+
+            .frame {
+
+                width: 88vw;
+
+                height: 65vh;
+
+                padding: 18px;
+
+            }
+
+
+
+            .header {
+
+                font-size: 13px;
+
+                letter-spacing: 1px;
+
+            }
+
+
+
+            /* 입력 영역 */
+
+            .input-area {
+
+                width: 292px;
+
+                max-width: 100%;
+
+            }
+
+
+
+            .input-row {
+
+                width: 292px;
+
+                grid-template-columns:
+                    72px
+                    10px
+                    120px
+                    90px;
+
+                font-size: 18px;
+
+            }
+
+
+
+            .label-text {
+
+                width: 72px;
+
+            }
+
+
+
+            .colon {
+
+                width: 10px;
+
+            }
+
+
+
+            .input-wrap {
+
+                width: 120px;
+
+            }
+
+
+
+            input {
+
+                width: 120px;
+
+                height: 30px;
+
+                font-size: 18px;
+
+            }
+
+
+
+            .unit {
+
+                width: 90px;
+
+                font-size: 18px;
+
+                margin-left: 6px;
+
+            }
+
+
+
+            .error {
+
+                width: 292px;
+
+                font-size: 14px;
+
+                padding-left: 82px;
+
+            }
+
+
+
+            /* 로딩 */
+
+            .loading {
+
+                width: 292px;
+
+            }
+
+
+
+            /* 결과 */
+
+            .result-box {
+
+                width: 92vw;
+
+                min-height: 140px;
+
+                padding: 15px;
+
+            }
+
+
+
+            .result-text {
+
+                /*
+                   모바일에서도 한 줄 유지
+                */
+
+                font-size: 15px;
+
+                white-space: nowrap;
+
+            }
+
+
+
+            .cursor {
+
+                width: 7px;
+
+                height: 16px;
+
+                margin-left: 3px;
+
+            }
+
+
+
+            .start-button {
+
+                font-size: 16px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+    <div class="screen">
+
+
+        <div class="frame">
+
+
+            <!-- ==================================================
+                 상단
+            ================================================== -->
+
+            <div class="header">
+
+                <div>
+                    PROJECT HAIL MARY
+                </div>
+
+                <div>
+                    MISSION DATA
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================================
+                 중앙
+            ================================================== -->
+
+            <div class="content">
+
+
+                <!-- ==================================================
+                     입력 화면
+                ================================================== -->
+
+                <div
+                    class="input-area"
+                    id="inputScreen"
+                >
+
+
+                    <!-- ==================================================
+                         Distance
+                    ================================================== -->
+
+                    <div class="input-row">
+
+
+                        <div class="label-text">
+                            Distance
+                        </div>
+
+
+                        <div class="colon">
+                            :
+                        </div>
+
+
+                        <div class="input-wrap">
+
+                            <input
+                                id="distance"
+                                type="text"
+                                inputmode="numeric"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <span class="unit">
+                            × 10⁷ km
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- Distance ERROR -->
+
+                    <div
+                        id="distanceError"
+                        class="error"
+                    ></div>
+
+
+
+                    <!-- ==================================================
+                         Fuel
+                    ================================================== -->
+
+                    <div class="input-row">
+
+
+                        <div class="label-text">
+                            Fuel
+                        </div>
+
+
+                        <div class="colon">
+                            :
+                        </div>
+
+
+                        <div class="input-wrap">
+
+                            <input
+                                id="fuel"
+                                type="text"
+                                inputmode="numeric"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <span class="unit">
+                            L
+                        </span>
+
+
+                    </div>
+
+
+
+                    <!-- Fuel ERROR -->
+
+                    <div
+                        id="fuelError"
+                        class="error"
+                    ></div>
+
+
+
+                    <!-- ==================================================
+                         ENTER
+                    ================================================== -->
+
+                    <button
+                        class="start-button"
+                        onclick="checkAnswer()"
+                    >
+                        ENTER
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- ==================================================
+                     우주선 로딩
+                ================================================== -->
+
+                <div
+                    id="loadingScreen"
+                    class="loading"
+                    style="display: none;"
+                >
+
+
+                    <div class="spaceship">
+
+
+                        <div
+                            class="ship-fire"
+                        ></div>
+
+
+                        <div
+                            class="ship-body"
+                        ></div>
+
+
+                        <div
+                            class="ship-nose"
+                        ></div>
+
+
+                        <div
+                            class="ship-top-wing"
+                        ></div>
+
+
+                        <div
+                            class="ship-bottom-wing"
+                        ></div>
+
+
+                        <div
+                            class="ship-cockpit"
+                        ></div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ==================================================
+                     결과
+                ================================================== -->
+
+                <div
+                    id="resultScreen"
+                    class="result-box"
+                    style="display: none;"
+                >
+
+
+                    <div
+                        id="resultText"
+                        class="result-text"
+                    ></div>
+
+
+                    <span
+                        id="cursor"
+                        class="cursor"
+                    ></span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+        /* ==================================================
+           정답
+        ================================================== */
+
+        const DISTANCE_ANSWER =
+            "134478";
+
+
+        const FUEL_ANSWER =
+            "15876";
+
+
+
+        /* ==================================================
+           정답 확인
+        ================================================== */
+
+        function checkAnswer() {
+
+
+            const distance =
+                document
+                    .getElementById("distance")
+                    .value
+                    .trim();
+
+
+            const fuel =
+                document
+                    .getElementById("fuel")
+                    .value
+                    .trim();
+
+
+            const distanceError =
+                document
+                    .getElementById(
+                        "distanceError"
+                    );
+
+
+            const fuelError =
+                document
+                    .getElementById(
+                        "fuelError"
+                    );
+
+
+            /* 기존 오류 지우기 */
+
+            distanceError.innerHTML = "";
+
+            fuelError.innerHTML = "";
+
+
+            let correct = true;
+
+
+
+            /* ==================================================
+               Distance 확인
+            ================================================== */
+
+            if (
+                distance !==
+                DISTANCE_ANSWER
+            ) {
+
+
+                distanceError.innerHTML =
+                    "ERROR<br>" +
+                    "Distance 값이 잘못되었습니다.";
+
+
+                correct = false;
+
+            }
+
+
+
+            /* ==================================================
+               Fuel 확인
+            ================================================== */
+
+            if (
+                fuel !==
+                FUEL_ANSWER
+            ) {
+
+
+                fuelError.innerHTML =
+                    "ERROR<br>" +
+                    "Fuel 값이 잘못되었습니다.";
+
+
+                correct = false;
+
+            }
+
+
+
+            /* ==================================================
+               둘 다 정답
+            ================================================== */
+
+            if (correct) {
+
+                startMission();
+
+            }
+
+        }
+
+
+
+        /* ==================================================
+           미션 시작
+        ================================================== */
+
+        function startMission() {
+
+
+            const inputScreen =
+                document
+                    .getElementById(
+                        "inputScreen"
+                    );
+
+
+            const loadingScreen =
+                document
+                    .getElementById(
+                        "loadingScreen"
+                    );
+
+
+            /*
+               입력 화면 숨기기
+            */
+
+            inputScreen.style.display =
+                "none";
+
+
+            /*
+               우주선 화면 표시
+            */
+
+            loadingScreen.style.display =
+                "flex";
+
+
+            /*
+               우주선 이동이 끝난 뒤
+               결과 화면 표시
+            */
+
+            setTimeout(
+                function() {
+
+
+                    loadingScreen.style.display =
+                        "none";
+
+
+                    showResult();
+
+
+                },
+                5100
+            );
+
+        }
+
+
+
+        /* ==================================================
+           결과 타이핑
+        ================================================== */
+
+        function showResult() {
+
+
+            const resultScreen =
+                document
+                    .getElementById(
+                        "resultScreen"
+                    );
+
+
+            const resultText =
+                document
+                    .getElementById(
+                        "resultText"
+                    );
+
+
+            const cursor =
+                document
+                    .getElementById(
+                        "cursor"
+                    );
+
+
+            /*
+               결과 화면 표시
+            */
+
+            resultScreen.style.display =
+                "flex";
+
+
+            resultText.textContent =
+                "";
+
+
+            cursor.style.display =
+                "inline-block";
+
+
+
+            /* ==================================================
+               ★ 최종 멘트
+
+               1637 → 12578
+               한 줄 유지
+            ================================================== */
+
+            const message =
+                "로키에게까지는 12578시간이 걸립니다.";
+
+
+            let index = 0;
+
+
+
+            /* ==================================================
+               한 글자씩 출력
+            ================================================== */
+
+            const typing =
+                setInterval(
+                    function() {
+
+
+                        if (
+                            index <
+                            message.length
+                        ) {
+
+
+                            resultText.textContent +=
+                                message[index];
+
+
+                            index++;
+
+
+                        }
+
+                        else {
+
+
+                            clearInterval(
+                                typing
+                            );
+
+                        }
+
+
+                    },
+                    110
+                );
+
+        }
+
+
+
+        /* ==================================================
+           Enter 키로 실행
+        ================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+
+                if (
+                    event.key ===
+                    "Enter"
+                ) {
+
+
+                    const inputScreen =
+                        document
+                            .getElementById(
+                                "inputScreen"
+                            );
+
+
+                    if (
+                        inputScreen.style.display
+                        !== "none"
+                    ) {
+
+
+                        checkAnswer();
+
+                    }
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
